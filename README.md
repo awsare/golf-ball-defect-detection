@@ -1,10 +1,14 @@
 # Golf Ball Defect Detection (CS541 Final Project)
 
-Unsupervised defect detection for golf balls: an autoencoder is trained on normal balls only, and a high reconstruction error flags a damaged ball. We compare a tuned conv autoencoder, a frozen pretrained ViTMAE with newly trained decoders, and PatchCore, on synthetic defects and on a hand-verified set of real damaged balls from the web.
-
 **Team:** Neel Awsare, Daniel Gwon, Matthew Montero, Onkar Dhillon
 
-**Final Paper**: [`report/paper.pdf`](report/paper.pdf)
+Unsupervised defect detection for golf balls: an autoencoder is trained on normal balls only, and a high reconstruction error flags a damaged ball. We compare a tuned conv autoencoder, a frozen pretrained ViTMAE with newly trained decoders, and PatchCore, on synthetic defects and on a hand-verified set of real damaged balls from the web.
+
+![reconstruction](report/figures/recon.png)
+
+## Final Paper
+
+**Read the paper here**: [`report/paper.pdf`](report/paper.pdf)
 
 ## Results
 
@@ -17,8 +21,6 @@ AUROC, normal vs. damaged balls. Synthetic = 241 normal test balls vs. the same 
 | PatchCore (anomaly-map mean) | 0.967 | **0.923** (69% of defects caught at 6% false alarms) |
 
 Synthetic damage is much easier than real damage: models at 0.95–0.99 synthetic drop to 0.74–0.87 on real balls, and only PatchCore holds up. Details: [`docs/VITMAE_RESULTS.md`](docs/VITMAE_RESULTS.md), [`docs/WEB_TEST_RESULTS.md`](docs/WEB_TEST_RESULTS.md).
-
-`wandb login` is needed for sweeps and grid runs; `uv run hf auth login` (or `HF_TOKEN`) for pushing checkpoints.
 
 ## Repository layout
 
